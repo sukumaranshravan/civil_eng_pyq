@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PYQ Archive</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    p.subtitle { margin: 0; color: var(--muted); }
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 700px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      font-size: 0.95rem;
+    }
+    .stats { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
+    .list { display: grid; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .meta { display: flex; gap: 8px; margin-bottom: 4px; font-size: 0.8rem; }
+    .badge {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge.year { background: #f1f5f9; color: #334155; }
+    .title { font-weight: 600; font-size: 1.05rem; }
+    .subject { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .actions { display: flex; gap: 8px; }
+    .btn {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn:hover { opacity: 0.92; }
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Previous Year Questions (PYQ)</h1>
+      <p class="subtitle">Filter by semester, subject, or year to read and download PDFs.</p>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search subject or title..." />
+      <select id="semFilter"><option value="ALL">All Semesters</option></select>
+      <select id="subjectFilter"><option value="ALL">All Subjects</option></select>
+      <select id="yearFilter"><option value="ALL">All Years</option></select>
+    </div>
+
+    <div class="stats" id="stats">Loading papers...</div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <script>
+    let papers = [];
+
+    async function loadData() {
+      try {
+        const res = await fetch("./pyq.json?v=" + Date.now());
+        if (!res.ok) throw new Error("Failed to load pyq.json");
+        papers = await res.json();
+        populateDropdown("semFilter", [...new Set(papers.map(p => p.semester))].sort());
+        populateDropdown("subjectFilter", [...new Set(papers.map(p => p.subject))].sort());
+        populateDropdown("yearFilter", [...new Set(papers.map(p => p.year))].sort((a, b) => b.localeCompare(a)));
+        render();
+      } catch (err) {
+        document.getElementById("stats").textContent = "Could not load PYQ list.";
+      }
+    }
+
+    function populateDropdown(id, values) {
+      const sel = document.getElementById(id);
+      values.forEach(val => {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        sel.appendChild(opt);
+      });
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sem = document.getElementById("semFilter").value;
+      const subj = document.getElementById("subjectFilter").value;
+      const yr = document.getElementById("yearFilter").value;
+
+      const filtered = papers.filter(p => {
+        const matchQ = !q || p.subject.toLowerCase().includes(q) || p.title.toLowerCase().includes(q) || p.semester.toLowerCase().includes(q);
+        const matchSem = sem === "ALL" || p.semester === sem;
+        const matchSubj = subj === "ALL" || p.subject === subj;
+        const matchYr = yr === "ALL" || p.year === yr;
+        return matchQ && matchSem && matchSubj && matchYr;
+      });
+
+      document.getElementById("stats").textContent = `Showing ${filtered.length} of ${papers.length} papers`;
+      const listEl = document.getElementById("list");
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty">No matching question papers found.</div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const viewUrl = `https://drive.google.com/file/d/${encodeURIComponent(p.driveId)}/view`;
+        const dlUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(p.driveId)}`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="meta">
+              <span class="badge">${p.semester}</span>
+              <span class="badge year">${p.year}</span>
+            </div>
+            <div class="title">${p.title}</div>
+            <div class="subject">${p.subject}</div>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="${viewUrl}" target="_blank" rel="noopener">Read</a>
+            <a class="btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    ["searchInput", "semFilter", "subjectFilter", "yearFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
