@@ -1,188 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PYQ Archive</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { margin-bottom: 24px; }
-    h1 { margin: 0 0 6px; font-size: 1.75rem; }
-    p.subtitle { margin: 0; color: var(--muted); }
-    .controls {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    @media (max-width: 700px) {
-      .controls { grid-template-columns: 1fr 1fr; }
-    }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
-      font-size: 0.95rem;
-    }
-    .stats { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
-    .list { display: grid; gap: 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .meta { display: flex; gap: 8px; margin-bottom: 4px; font-size: 0.8rem; }
-    .badge {
-      background: #e0e7ff;
-      color: #3730a3;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .badge.year { background: #f1f5f9; color: #334155; }
-    .title { font-weight: 600; font-size: 1.05rem; }
-    .subject { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
-    .actions { display: flex; gap: 8px; }
-    .btn {
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: #fff;
-    }
-    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn.primary:hover { background: var(--primary-hover); }
-    .btn:hover { opacity: 0.92; }
-    .empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dept. of Civil Engineering | Study Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light dark;--bg:#eef3ff;--card:#fff;--text:#13214a;--muted:#55638c;--line:#d5def5;--navy:#14225c;--blue:#2448e0;--sun:#ffc928;--study:#0b8f7a;--syl:#c2367a;--pyq:#d9540f}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d1430;--card:#172048;--text:#edf1ff;--muted:#a9b5de;--line:#2c3870}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+  h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  [hidden]{display:none!important}
+  nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+  .bar,main,.hero-in{max-width:1000px;margin:auto;padding:0 18px}
+  .bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .menu{display:flex;gap:6px}
+  .drop{position:relative}
+  .tab,#burger{background:none;border:0;color:#fff;font-weight:600;padding:10px 14px;border-radius:8px;cursor:pointer}
+  .tab::after{content:"▾";margin-left:6px}
+  .tab.on,.tab[aria-expanded=true]{background:var(--sun);color:var(--navy)}
+  .panel{position:absolute;right:0;top:calc(100% + 8px);width:210px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 14px 30px #0004;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .panel a{padding:8px 10px;border-radius:8px}
+  .panel a:hover{background:var(--blue);color:#fff}
+  .panel a.all{grid-column:1/-1;font-weight:600}
+  #burger{display:none;font-size:1.5rem}
+  @media (max-width:700px){
+    #burger{display:block}
+    .menu{display:none;width:100%;flex-direction:column;padding-bottom:12px}
+    .menu.open{display:flex;max-height:calc(100vh - 80px);overflow:auto}
+    .tab{width:100%;text-align:left}
+    .panel{position:static;width:100%;margin-top:6px}
+  }
+  .hero{background:var(--blue);color:#fff;overflow:hidden}
+  .hero-in{padding-top:44px}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 10px;max-width:16ch}
+  .hero p{margin:0 0 20px;max-width:48ch}
+  .bridge{display:block;width:100%;height:auto}
+  main{padding-top:30px;padding-bottom:50px}
+  .tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .tile{color:#fff;border-radius:16px;padding:24px;min-height:150px}
+  .tile h2{margin:0 0 8px}
+  .filters{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr 1fr;margin:14px 0}
+  @media (max-width:700px){.filters{grid-template-columns:1fr 1fr}}
+  .filters>*{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+  h2.head{margin:0;font-size:1.9rem;border-left:8px solid var(--accent);padding-left:12px}
+  #stats{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .card h3{margin:0;font-size:1.1rem}
+  .card small{color:var(--muted)}
+  .btn{display:inline-block;padding:8px 16px;border-radius:8px;border:2px solid var(--accent);font-weight:600;margin-right:6px}
+  .btn.main{background:var(--accent);color:#fff}
+  .empty{padding:36px 18px;text-align:center;border:2px dashed var(--line);border-radius:12px;color:var(--muted)}
+  footer{text-align:center;padding:20px;background:var(--navy);color:#fff}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Previous Year Questions (PYQ)</h1>
-      <p class="subtitle">Filter by semester, subject, or year to read and download PDFs.</p>
-    </header>
-
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="Search subject or title..." />
-      <select id="semFilter"><option value="ALL">All Semesters</option></select>
-      <select id="subjectFilter"><option value="ALL">All Subjects</option></select>
-      <select id="yearFilter"><option value="ALL">All Years</option></select>
-    </div>
-
-    <div class="stats" id="stats">Loading papers...</div>
-    <div class="list" id="list"></div>
+<nav>
+  <div class="bar">
+    <a class="brand" href="#home">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" rx="10" fill="#ffc928"/>
+        <path d="M5 30H37M8 30L15 15H27L34 30M15 15V30M27 15V30M15 30L27 15" fill="none" stroke="#14225c" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <span>Dept. of Civil Engineering</span>
+    </a>
+    <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <div class="menu" id="menu"></div>
   </div>
+</nav>
 
-  <script>
-    let papers = [];
+<div class="hero" id="hero">
+  <div class="hero-in">
+    <h1>Build your semester on solid ground</h1>
+    <p>Study material, syllabus and previous year question papers for Civil Engineering students.</p>
+    <svg class="bridge" viewBox="0 0 960 130" aria-hidden="true">
+      <path d="M0 112H960M40 112L120 30H840L920 112M120 30V112M240 30V112M360 30V112M480 30V112M600 30V112M720 30V112M840 30V112M120 112L240 30L360 112L480 30L600 112L720 30L840 112" fill="none" stroke="#ffc928" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
 
-    async function loadData() {
-      try {
-        const res = await fetch("./pyq.json?v=" + Date.now());
-        if (!res.ok) throw new Error("Failed to load pyq.json");
-        papers = await res.json();
-        populateDropdown("semFilter", [...new Set(papers.map(p => p.semester))].sort());
-        populateDropdown("subjectFilter", [...new Set(papers.map(p => p.subject))].sort());
-        populateDropdown("yearFilter", [...new Set(papers.map(p => p.year))].sort((a, b) => b.localeCompare(a)));
-        render();
-      } catch (err) {
-        document.getElementById("stats").textContent = "Could not load PYQ list.";
-      }
-    }
+<main>
+  <div class="tiles" id="tiles"></div>
+  <section id="browse" hidden>
+    <h2 class="head" id="heading"></h2>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search subject or title" aria-label="Search">
+      <select id="sem" aria-label="Semester"></select>
+      <select id="subject" aria-label="Subject"></select>
+      <select id="year" aria-label="Year"></select>
+    </div>
+    <p id="stats" aria-live="polite"></p>
+    <div id="list"></div>
+  </section>
+</main>
+<footer>Department of Civil Engineering</footer>
 
-    function populateDropdown(id, values) {
-      const sel = document.getElementById(id);
-      values.forEach(val => {
-        const opt = document.createElement("option");
-        opt.value = val;
-        opt.textContent = val;
-        sel.appendChild(opt);
-      });
-    }
+<script>
+const SECTIONS = {
+  study:    {name:"Study material", file:"study.json",    color:"var(--study)", text:"Notes and references for each subject."},
+  syllabus: {name:"Syllabus",       file:"syllabus.json", color:"var(--syl)",   text:"Course outlines, semester by semester."},
+  pyq:      {name:"PYQ",            file:"pyq.json",      color:"var(--pyq)",   text:"Previous year question papers."}
+};
+const SEMS = ["S1","S2","S3","S4","S5","S6","S7","S8"];
+const $ = id => document.getElementById(id);
+const data = {};
+let current = null;
 
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sem = document.getElementById("semFilter").value;
-      const subj = document.getElementById("subjectFilter").value;
-      const yr = document.getElementById("yearFilter").value;
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-      const filtered = papers.filter(p => {
-        const matchQ = !q || p.subject.toLowerCase().includes(q) || p.title.toLowerCase().includes(q) || p.semester.toLowerCase().includes(q);
-        const matchSem = sem === "ALL" || p.semester === sem;
-        const matchSubj = subj === "ALL" || p.subject === subj;
-        const matchYr = yr === "ALL" || p.year === yr;
-        return matchQ && matchSem && matchSubj && matchYr;
-      });
+$("menu").innerHTML = Object.entries(SECTIONS).map(([k,s]) => `
+  <div class="drop">
+    <button class="tab" data-key="${k}" aria-expanded="false">${s.name}</button>
+    <div class="panel" hidden>
+      <a class="all" href="#${k}">All semesters</a>
+      ${SEMS.map(m => `<a href="#${k}/${m}">${m}</a>`).join("")}
+    </div>
+  </div>`).join("");
 
-      document.getElementById("stats").textContent = `Showing ${filtered.length} of ${papers.length} papers`;
-      const listEl = document.getElementById("list");
-      listEl.innerHTML = "";
+$("tiles").innerHTML = Object.entries(SECTIONS).map(([k,s]) =>
+  `<a class="tile" href="#${k}" style="background:${s.color}"><h2>${s.name}</h2>${s.text}</a>`).join("");
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty">No matching question papers found.</div>`;
-        return;
-      }
+function closeMenus(except){
+  document.querySelectorAll(".tab").forEach(t => {
+    if (t === except) return;
+    t.setAttribute("aria-expanded","false");
+    t.nextElementSibling.hidden = true;
+  });
+}
+function closeAll(){
+  closeMenus();
+  $("menu").classList.remove("open");
+  $("burger").setAttribute("aria-expanded","false");
+}
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (tab) {
+    closeMenus(tab);
+    const open = tab.getAttribute("aria-expanded") !== "true";
+    tab.setAttribute("aria-expanded", open);
+    tab.nextElementSibling.hidden = !open;
+  } else if (e.target.closest("#burger")) {
+    $("burger").setAttribute("aria-expanded", $("menu").classList.toggle("open"));
+  } else if (e.target.closest(".panel a") || !e.target.closest("nav")) closeAll();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
-      filtered.forEach(p => {
-        const viewUrl = `https://drive.google.com/file/d/${encodeURIComponent(p.driveId)}/view`;
-        const dlUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(p.driveId)}`;
+function load(key){
+  data[key] ??= fetch(SECTIONS[key].file + "?v=" + Date.now()).then(r => {
+    if (r.status === 404) return [];
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  });
+  return data[key];
+}
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="meta">
-              <span class="badge">${p.semester}</span>
-              <span class="badge year">${p.year}</span>
-            </div>
-            <div class="title">${p.title}</div>
-            <div class="subject">${p.subject}</div>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="${viewUrl}" target="_blank" rel="noopener">Read</a>
-            <a class="btn" href="${dlUrl}" target="_blank" rel="noopener">Download</a>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-    }
+function fill(id, label, values, chosen){
+  $(id).innerHTML = `<option value="">${label}</option>` +
+    values.map(v => `<option>${esc(v)}</option>`).join("");
+  $(id).value = chosen || "";
+}
+const unique = (items, f) => [...new Set(items.map(i => i[f]).filter(Boolean).map(String))].sort();
 
-    ["searchInput", "semFilter", "subjectFilter", "yearFilter"].forEach(id => {
-      document.getElementById(id).addEventListener("input", render);
-      document.getElementById(id).addEventListener("change", render);
-    });
+async function route(){
+  const [key, sem] = location.hash.slice(1).split("/");
+  const s = SECTIONS[key];
+  current = s ? key : null;
+  $("hero").hidden = $("tiles").hidden = !!s;
+  $("browse").hidden = !s;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.key === key));
+  window.scrollTo(0,0);
+  if (!s) return;
+  $("browse").style.setProperty("--accent", s.color);
+  $("heading").textContent = s.name;
+  $("search").value = "";
+  $("list").innerHTML = "";
+  $("stats").textContent = "Loading…";
+  try {
+    const items = await load(key);
+    if (current !== key) return;
+    fill("sem", "All semesters", SEMS, sem);
+    fill("subject", "All subjects", unique(items,"subject"));
+    fill("year", "All years", unique(items,"year").reverse());
+    $("year").hidden = !items.some(i => i.year);
+    render();
+  } catch {
+    delete data[key];
+    $("stats").textContent = `Could not load ${s.file}. Check the file and reload.`;
+  }
+}
 
-    loadData();
-  </script>
+async function render(){
+  const key = current;
+  if (!key) return;
+  const items = await load(key);
+  if (current !== key) return;
+  const q = $("search").value.trim().toLowerCase();
+  const sem = $("sem").value, sub = $("subject").value, yr = $("year").value;
+  const shown = items.filter(p =>
+    (!q || `${p.subject} ${p.title} ${p.semester}`.toLowerCase().includes(q)) &&
+    (!sem || p.semester === sem) && (!sub || p.subject === sub) && (!yr || String(p.year) === yr));
+  $("stats").textContent = `Showing ${shown.length} of ${items.length}`;
+  $("list").innerHTML = shown.map(p => {
+    const id = encodeURIComponent(p.driveId);
+    return `<div class="card">
+      <div><h3>${esc(p.title)}</h3>${esc(p.subject)}<br><small>${esc(p.semester)} ${esc(p.year)}</small></div>
+      <div>
+        <a class="btn main" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Read</a>
+        <a class="btn" href="https://drive.google.com/uc?export=download&id=${id}" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>`;
+  }).join("") || `<div class="empty">Nothing here yet. Try another semester or clear the filters.</div>`;
+}
+
+["search","sem","subject","year"].forEach(id => $(id).addEventListener("input", render));
+window.addEventListener("hashchange", route);
+route();
+</script>
 </body>
 </html>
