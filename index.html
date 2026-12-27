@@ -6,8 +6,7 @@
 <title>Dept. of Civil Engineering | Study Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light dark;--bg:#eef3ff;--card:#fff;--text:#13214a;--muted:#55638c;--line:#d5def5;--navy:#14225c;--blue:#2448e0;--sun:#ffc928;--study:#0b8f7a;--syl:#c2367a;--pyq:#d9540f}
-  @media (prefers-color-scheme:dark){:root{--bg:#0d1430;--card:#172048;--text:#edf1ff;--muted:#a9b5de;--line:#2c3870}}
+  :root{color-scheme:light;--bg:#dfe6e1;--card:#ecefe9;--text:#13214a;--muted:#46546a;--line:#c3cec6;--navy:#14225c;--blue:#2448e0;--sun:#ffc928;--study:#0b8f7a;--syl:#c2367a;--pyq:#d9540f}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Figtree,system-ui,sans-serif}
   h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
@@ -15,13 +14,13 @@
   button,input,select{font:inherit}
   :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   [hidden]{display:none!important}
-  nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+  nav{position:sticky;top:0;z-index:10;background:#ecefe9;color:var(--navy);box-shadow:0 2px 12px #6a7bd022}
   .bar,main,.hero-in{max-width:1000px;margin:auto;padding:0 18px}
   .bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
   .menu{display:flex;gap:6px}
   .drop{position:relative}
-  .tab,#burger{background:none;border:0;color:#fff;font-weight:600;padding:10px 14px;border-radius:8px;cursor:pointer}
+  .tab,#burger{background:none;border:0;color:var(--navy);font-weight:600;padding:10px 14px;border-radius:8px;cursor:pointer}
   .tab::after{content:"▾";margin-left:6px}
   .tab.on,.tab[aria-expanded=true]{background:var(--sun);color:var(--navy)}
   .panel{position:absolute;right:0;top:calc(100% + 8px);width:210px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 14px 30px #0004;display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -36,7 +35,7 @@
     .tab{width:100%;text-align:left}
     .panel{position:static;width:100%;margin-top:6px}
   }
-  .hero{background:var(--blue);color:#fff;overflow:hidden}
+  .hero{background:linear-gradient(135deg,#c9dedd,#d3d8e8 55%,#e6d8d4);color:var(--navy);overflow:hidden}
   .hero-in{padding-top:44px}
   .hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 10px;max-width:16ch}
   .hero p{margin:0 0 20px;max-width:48ch}
@@ -56,7 +55,7 @@
   .btn{display:inline-block;padding:8px 16px;border-radius:8px;border:2px solid var(--accent);font-weight:600;margin-right:6px}
   .btn.main{background:var(--accent);color:#fff}
   .empty{padding:36px 18px;text-align:center;border:2px dashed var(--line);border-radius:12px;color:var(--muted)}
-  footer{text-align:center;padding:20px;background:var(--navy);color:#fff}
+  footer{text-align:center;padding:20px;background:#d0dbd5;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -79,7 +78,7 @@
     <h1>Build your semester on solid ground</h1>
     <p>Study material, syllabus and previous year question papers for Civil Engineering students.</p>
     <svg class="bridge" viewBox="0 0 960 130" aria-hidden="true">
-      <path d="M0 112H960M40 112L120 30H840L920 112M120 30V112M240 30V112M360 30V112M480 30V112M600 30V112M720 30V112M840 30V112M120 112L240 30L360 112L480 30L600 112L720 30L840 112" fill="none" stroke="#ffc928" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0 112H960M40 112L120 30H840L920 112M120 30V112M240 30V112M360 30V112M480 30V112M600 30V112M720 30V112M840 30V112M120 112L240 30L360 112L480 30L600 112L720 30L840 112" fill="none" stroke="#6f8796" stroke-width="5" stroke-linejoin="round"/>
     </svg>
   </div>
 </div>
