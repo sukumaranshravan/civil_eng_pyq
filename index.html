@@ -105,7 +105,6 @@ const SECTIONS = {
   syllabus: {name:"Syllabus",       file:"syllabus.json", color:"var(--syl)",   text:"Course outlines, semester by semester."},
   pyq:      {name:"PYQ",            file:"pyq.json",      color:"var(--pyq)",   text:"Previous year question papers."}
 };
-const SEMS = ["S1","S2","S3","S4","S5","S6","S7","S8"];
 const $ = id => document.getElementById(id);
 const data = {};
 let current = null;
@@ -117,7 +116,6 @@ $("menu").innerHTML = Object.entries(SECTIONS).map(([k,s]) => `
     <button class="tab" data-key="${k}" aria-expanded="false">${s.name}</button>
     <div class="panel" hidden>
       <a class="all" href="#${k}">All semesters</a>
-      ${SEMS.map(m => `<a href="#${k}/${m}">${m}</a>`).join("")}
     </div>
   </div>`).join("");
 
@@ -182,7 +180,8 @@ async function route(){
   try {
     const items = await load(key);
     if (current !== key) return;
-    fill("sem", "All semesters", SEMS, sem);
+    const sems = unique(items,"semester");
+    fill("sem", "All semesters", sems, sems.includes(sem) ? sem : "");
     fill("subject", "All subjects", unique(items,"subject"));
     fill("year", "All years", unique(items,"year").reverse());
     $("year").hidden = !items.some(i => i.year);
@@ -215,6 +214,20 @@ async function render(){
     </div>`;
   }).join("") || `<div class="empty">Nothing here yet. Try another semester or clear the filters.</div>`;
 }
+
+// Each navbar dropdown lists only the semesters that have uploads
+Object.keys(SECTIONS).forEach(async k => {
+  const panel = document.querySelector(`.tab[data-key="${k}"]`).nextElementSibling;
+  try {
+    const sems = unique(await load(k), "semester");
+    panel.insertAdjacentHTML("beforeend", sems.length
+      ? sems.map(m => `<a href="#${k}/${esc(m)}">${esc(m)}</a>`).join("")
+      : `<a class="all" href="#${k}">Nothing uploaded yet</a>`);
+    if (!sems.length) panel.firstElementChild.remove();
+  } catch {
+    delete data[k];
+  }
+});
 
 ["search","sem","subject","year"].forEach(id => $(id).addEventListener("input", render));
 window.addEventListener("hashchange", route);
